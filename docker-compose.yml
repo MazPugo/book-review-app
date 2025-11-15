@@ -1,14 +1,11 @@
-version: '2.1'
-
 services:
   mysql:
     image: mysql:8.0
     container_name: mysql_container
     restart: always
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost"]
       interval: 10s
-      timeout: 5s
       retries: 5
     environment:
       MYSQL_ROOT_PASSWORD: my-secret-pw
@@ -35,7 +32,7 @@ services:
       DB_PASS: Demo12@Test23
       DB_DIALECT: mysql
       JWT_SECRET: mysecretkey
-      ALLOWED_ORIGINS: http://<FRONTEND PUBLIC IP>:3000
+      ALLOWED_ORIGINS: "http://18.175.164.70:3000"
     ports:
       - "3001:3001"
 
@@ -43,12 +40,11 @@ services:
     build: ./frontend
     container_name: frontend_container
     restart: always
-    depends_on:
-      - backend
     environment:
-      NEXT_PUBLIC_API_URL: http://<BACKEND PUBLIC IP>:3001
+      NEXT_PUBLIC_API_URL: "http://18.175.164.70:3001"
     ports:
       - "3000:3000"
 
 volumes:
   mysql_data:
+
